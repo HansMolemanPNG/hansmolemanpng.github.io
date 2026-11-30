@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
-  <link rel="stylesheet" href="/assets/style.css?v=9787e9b">
+  <link rel="stylesheet" href="/assets/style.css?v=fa38781">
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-2Q3X7BV1P2"></script>
@@ -53,12 +53,30 @@
   </header>
 
   
-  <div class="coming-soon-banner">
-    <span class="coming-soon-icon">✍️</span>
-    <div>
-      <strong>Coming Soon</strong>
-      <p>Posts are being written. The first ones will cover security research and vulnerability analysis.</p>
-    </div>
+  <div class="filter-bar">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="writeup">Writeups</button>
+    <button class="filter-btn" data-filter="cve">CVEs</button>
+    <button class="filter-btn" data-filter="research">Research</button>
+  </div>
+
+  <div class="post-list post-list--full">
+    
+    <a class="post-row post-row--full" href="/blog/informatica-mdm-xxe-cve-2026-127054/" data-type="cve">
+      <div class="post-row-hdr">
+        <span class="badge badge--cve">CVE</span>
+        <time class="post-row-date">2026-11-30</time>
+      </div>
+      <span class="post-row-title">When a JSON Endpoint Parses XML: Investigating a Blind XXE in Informatica Multidomain MDM (CVE-2026-127054)</span>
+      <p class="post-row-excerpt">XML External Entity injection (CWE-611) in the REST Business Entity Services of Informatica Multidomain MDM.
+</p>
+      
+      <div class="post-row-tags">
+        <span class="tag">CVE</span><span class="tag">XXE</span><span class="tag">CWE-611</span><span class="tag">Blind-XXE</span><span class="tag">Local-DTD</span><span class="tag">Informatica</span><span class="tag">Java</span><span class="tag">Multifomain-MDM</span>
+      </div>
+      
+    </a>
+    
   </div>
   
 
@@ -103,7 +121,7 @@
         /* Pan / zoom — loaded dynamically so a CDN failure never blocks mermaid */
         const container = svg.closest('.mermaid');
         if (!container) return;
-        import('https://cdn.jsdelivr.net/npm/@panzoom/panzoom@4/dist/panzoom.esm.js')
+                import('https://cdn.jsdelivr.net/npm/@panzoom/panzoom@4.6.2/dist/panzoom.es.js')
           .then(({ default: Panzoom }) => {
             const pz = Panzoom(svg, { maxScale: 10, minScale: 0.2 });
             container.addEventListener('wheel', pz.zoomWithWheel, { passive: false });
@@ -119,6 +137,6 @@
       });
     });
   </script>
-  <script src="/assets/main.js?v=9787e9b" defer></script>
+  <script src="/assets/main.js?v=fa38781" defer></script>
 </body>
 </html>
