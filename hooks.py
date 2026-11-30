@@ -217,7 +217,7 @@ def on_env(env, config, **kwargs):
 
 def on_page_markdown(markdown, page, config, **kwargs):
     """Auto-assign templates based on page path (before MkDocs resolves the template)."""
-    src = page.file.src_path
+    src = page.file.src_uri
     if not page.meta.get('template'):
         if src.startswith('blog/') and src != 'blog/index.md':
             page.meta['template'] = 'blog-post.html'
@@ -230,7 +230,7 @@ def on_page_markdown(markdown, page, config, **kwargs):
 
 def on_page_content(html, page, config, **kwargs):
     """Inject post meta header (type badge + date) on blog posts."""
-    src = page.file.src_path
+    src = page.file.src_uri
     if not src.startswith('blog/') or src == 'blog/index.md':
         return html
 

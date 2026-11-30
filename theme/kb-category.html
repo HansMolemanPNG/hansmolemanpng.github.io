@@ -1,6 +1,6 @@
 {% extends "main.html" %}
 {% block content %}
-{% set cat_slug = page.file.src_path.split('/')[1] %}
+{% set cat_slug = page.file.src_uri.split('/')[1] %}
 {% set cat = kb_categories | selectattr('slug', 'equalto', cat_slug) | first %}
 
 <div class="page">

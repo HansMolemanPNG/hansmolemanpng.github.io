@@ -1,7 +1,7 @@
 {% extends "main.html" %}
 {% block body_class %} class="page-kb-sheet"{% endblock %}
 {% block content %}
-{% set parts = page.file.src_path.split('/') %}
+{% set parts = page.file.src_uri.split('/') %}
 {% set cat_slug   = parts[1] %}
 {% set sheet_slug = parts[2].replace('.md', '') %}
 {% set cat   = kb_categories | selectattr('slug', 'equalto', cat_slug) | first %}
