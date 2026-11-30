@@ -245,7 +245,7 @@ def on_page_content(html, page, config, **kwargs):
              if label else '')
     date_el = f'<span class="post-date">{date}</span>' if date else ''
     
-    header = f'<div class="post-meta">{badge}{date_el}</div>\n'
+    header = f'<div class="post-meta-hdr">{badge}{date_el}</div>\n'
     return header + html
 
 
