@@ -9,6 +9,17 @@
   <title>{% if page.title and page.title != 'Hans_Moleman.PNG' %}{{ page.title }} · {% endif %}Hans_Moleman.PNG</title>
   <meta name="description" content="{{ meta_description }}">
   <meta property="og:site_name" content="Hans_Moleman.PNG">
+  {% if page and page.is_homepage %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Hans_Moleman.PNG",
+      "alternateName": "Hans Moleman",
+      "url": "https://hansmolemanpng.github.io/"
+    }
+    </script>
+  {% endif %}
   <meta property="og:type" content="{{ meta_type }}">
   <meta property="og:title" content="{{ meta_title }}">
   <meta property="og:description" content="{{ meta_description }}">
