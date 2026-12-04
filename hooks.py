@@ -32,6 +32,12 @@ import re
 import subprocess
 from pathlib import Path
 
+# RSS feed imports
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+from email.utils import format_datetime
+from urllib.parse import urljoin
+
 import markdown as _md_lib
 import yaml
 
@@ -269,3 +275,102 @@ def on_post_page(output, page, config, **kwargs):
         return output.replace("</head>", f"{gtag_script}\n</head>", 1)
     
     return output
+
+# Limit pages with coming_soon from the sitemap.
+def on_template_context(context, template_name, config, **kwargs):
+    """Exclude coming_soon pages from the XML sitemap."""
+
+    if template_name != 'sitemap.xml':
+        return context
+
+    context['pages'] = [
+        file for file in context['pages']
+        if file.page is None
+        or str(
+            file.page.meta.get('coming_soon', False)
+        ).strip().lower() not in ('true', '1', 'yes')
+    ]
+
+    return context
+
+# RSS 2.0 feed for blog posts.
+
+def on_post_build(config, **kwargs):
+
+    docs_dir = Path(config['docs_dir'])
+    repo_root = docs_dir.parent
+    site_dir = Path(config['site_dir'])
+    site_url = config['site_url'].rstrip('/') + '/'
+
+    posts = _get_all_posts(docs_dir, repo_root)
+
+    atom_ns = 'http://www.w3.org/2005/Atom'
+    ET.register_namespace('atom', atom_ns)
+
+    rss = ET.Element('rss', {'version': '2.0'})
+    channel = ET.SubElement(rss, 'channel')
+
+    ET.SubElement(channel, 'title').text = (
+        f"{config['site_name']} - Security Research"
+    )
+
+    ET.SubElement(channel, 'link').text = urljoin(
+        site_url, 'blog/'
+    )
+
+    ET.SubElement(channel, 'description').text = (
+        'Security research, vulnerability disclosures, '
+        'CVEs and technical writeups.'
+    )
+
+    ET.SubElement(channel, 'language').text = 'en'
+
+    ET.SubElement(channel, f'{{{atom_ns}}}link', {
+        'href': urljoin(site_url, 'feed.xml'),
+        'rel': 'self',
+        'type': 'application/rss+xml',
+    })
+
+    for post in posts:
+        item = ET.SubElement(channel, 'item')
+        post_url = urljoin(site_url, post['url'])
+
+        ET.SubElement(item, 'title').text = str(post['title'])
+        ET.SubElement(item, 'link').text = post_url
+
+        ET.SubElement(item, 'guid', {
+            'isPermaLink': 'true'
+        }).text = post_url
+
+        ET.SubElement(item, 'description').text = (
+            _plain_description(post['excerpt'])
+        )
+
+        if post['date']:
+            try:
+                date = datetime.strptime(
+                    post['date'], '%Y-%m-%d'
+                ).replace(tzinfo=timezone.utc)
+
+                ET.SubElement(item, 'pubDate').text = (
+                    format_datetime(date, usegmt=True)
+                )
+            except ValueError:
+                pass
+
+        categories = [post['label'], *post['tags']]
+
+        for category in dict.fromkeys(categories):
+            if category:
+                ET.SubElement(item, 'category').text = str(category)
+
+    tree = ET.ElementTree(rss)
+    ET.indent(tree, space='  ')
+
+    tree.write(
+        site_dir / 'feed.xml',
+        encoding='utf-8',
+        xml_declaration=True,
+    )
+
+
