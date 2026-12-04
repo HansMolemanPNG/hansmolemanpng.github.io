@@ -7,7 +7,7 @@
     <language>en</language>
     <atom:link href="https://hansmolemanpng.github.io/feed.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>When a JSON Endpoint Parses XML: Investigating a Blind XXE in Informatica Multidomain MDM (CVE-2026-127054)</title>
+      <title>CVE-2026-127054: Blind XXE in Informatica Multidomain MDM</title>
       <link>https://hansmolemanpng.github.io/blog/informatica-mdm-xxe-cve-2026-127054/</link>
       <guid isPermaLink="true">https://hansmolemanpng.github.io/blog/informatica-mdm-xxe-cve-2026-127054/</guid>
       <description>XML External Entity injection (CWE-611) in the REST Business Entity Services of Informatica Multidomain MDM.</description>
