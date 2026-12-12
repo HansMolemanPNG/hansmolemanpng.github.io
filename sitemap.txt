@@ -1,0 +1,15 @@
+https://hansmolemanpng.github.io/
+https://hansmolemanpng.github.io/about/
+https://hansmolemanpng.github.io/blog/
+https://hansmolemanpng.github.io/blog/informatica-mdm-xxe-cve-2026-127054/
+https://hansmolemanpng.github.io/kb/
+https://hansmolemanpng.github.io/kb/auth-and-access/
+https://hansmolemanpng.github.io/kb/binary-exploitation/
+https://hansmolemanpng.github.io/kb/client-side/
+https://hansmolemanpng.github.io/kb/cryptography/
+https://hansmolemanpng.github.io/kb/forensics/
+https://hansmolemanpng.github.io/kb/injection-attacks/
+https://hansmolemanpng.github.io/kb/injection-attacks/xxe/
+https://hansmolemanpng.github.io/kb/network-security/
+https://hansmolemanpng.github.io/kb/reverse-engineering/
+https://hansmolemanpng.github.io/kb/server-side/
