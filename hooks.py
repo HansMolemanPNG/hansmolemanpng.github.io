@@ -302,6 +302,18 @@ def on_post_build(config, **kwargs):
     site_dir = Path(config['site_dir'])
     site_url = config['site_url'].rstrip('/') + '/'
 
+    # Generate a text sitemap from MkDocs' already-filtered XML sitemap.
+    sitemap = ET.parse(site_dir / 'sitemap.xml')
+    ns = {'sm': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
+    urls = [
+        loc.text.strip()
+        for loc in sitemap.findall('sm:url/sm:loc', ns)
+        if loc.text and loc.text.strip()
+    ]
+    (site_dir / 'sitemap.txt').write_text(
+        '\n'.join(urls) + '\n' if urls else '', encoding='utf-8'
+    )
+
     posts = _get_all_posts(docs_dir, repo_root)
 
     atom_ns = 'http://www.w3.org/2005/Atom'
