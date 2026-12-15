@@ -260,13 +260,19 @@ def on_post_page(output, page, config, **kwargs):
     gtag_id = "G-2Q3X7BV1P2" 
     
     gtag_script = f"""
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id={gtag_id}"></script>
+    <!-- Google tag (gtag.js) - production only -->
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){{dataLayer.push(arguments);}}
-      gtag('js', new Date());
-      gtag('config', '{gtag_id}');
+      if (window.location.hostname === 'hansmolemanpng.github.io') {{
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function() {{ window.dataLayer.push(arguments); }};
+        window.gtag('js', new Date());
+        window.gtag('config', '{gtag_id}');
+
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id={gtag_id}';
+        document.head.appendChild(script);
+      }}
     </script>
     """
     
