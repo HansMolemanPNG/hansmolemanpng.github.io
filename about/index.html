@@ -27,15 +27,21 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
-  <link rel="stylesheet" href="/assets/style.css?v=4fde864">
+  <link rel="stylesheet" href="/assets/style.css?v=a4005bd">
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2Q3X7BV1P2"></script>
+    <!-- Google tag (gtag.js) - production only -->
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-2Q3X7BV1P2');
+      if (window.location.hostname === 'hansmolemanpng.github.io') {
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function() { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-2Q3X7BV1P2');
+
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-2Q3X7BV1P2';
+        document.head.appendChild(script);
+      }
     </script>
     
 </head>
@@ -138,6 +144,6 @@
       });
     });
   </script>
-  <script src="/assets/main.js?v=4fde864" defer></script>
+  <script src="/assets/main.js?v=a4005bd" defer></script>
 </body>
 </html>
