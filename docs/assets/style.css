@@ -1237,3 +1237,10 @@ img { max-width: 100%; display: block; }
   width:  calc(30px * var(--vp-scale));
   height: calc(30px * var(--vp-scale));
 }
+
+/* Wider reading layout only for blog posts opting into the sidebar TOC. */
+@media (min-width: 921px) {
+  .page-blog-toc .main {
+    max-width: min(96vw, calc(var(--max-w) + 220px + 2.5rem));
+  }
+}
